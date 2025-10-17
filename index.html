@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Básica</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculadora {
+            background: #1e1e1e;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            width: 320px;
+            padding: 20px;
+        }
+
+        .pantalla {
+            background: #000;
+            color: #0f0;
+            font-size: 2rem;
+            text-align: right;
+            padding: 10px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .botones {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            font-size: 1.5rem;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #333;
+            color: white;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        .operador {
+            background: #f39c12;
+        }
+
+        .operador:hover {
+            background: #e67e22;
+        }
+
+        .igual {
+            background: #27ae60;
+            grid-column: span 2;
+        }
+
+        .igual:hover {
+            background: #2ecc71;
+        }
+
+        .cero {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculadora">
+        <div class="pantalla" id="pantalla">0</div>
+        <div class="botones">
+            <button onclick="limpiar()">C</button>
+            <button onclick="borrar()">←</button>
+            <button onclick="insertar('/')">÷</button>
+            <button onclick="insertar('*')">×</button>
+            <button onclick="insertar('7')">7</button>
+            <button onclick="insertar('8')">8</button>
+            <button onclick="insertar('9')">9</button>
+            <button onclick="insertar('-')" class="operador">−</button>
+            <button onclick="insertar('4')">4</button>
+            <button onclick="insertar('5')">5</button>
+            <button onclick="insertar('6')">6</button>
+            <button onclick="insertar('+')" class="operador">+</button>
+            <button onclick="insertar('1')">1</button>
+            <button onclick="insertar('2')">2</button>
+            <button onclick="insertar('3')">3</button>
+            <button onclick="calcular()" class="igual">=</button>
+            <button onclick="insertar('0')" class="cero">0</button>
+            <button onclick="insertar('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        const pantalla = document.getElementById('pantalla');
+        let expresion = '';
+
+        function insertar(valor) {
+            if (pantalla.textContent === '0' && valor !== '.') {
+                pantalla.textContent = '';
+            }
+            expresion += valor;
+            pantalla.textContent = expresion;
+        }
+
+        function limpiar() {
+            expresion = '';
+            pantalla.textContent = '0';
+        }
+
+        function borrar() {
+            expresion = expresion.slice(0, -1);
+            pantalla.textContent = expresion || '0';
+        }
+
+        function calcular() {
+            try {
+                const resultado = eval(expresion);
+                pantalla.textContent = resultado;
+                expresion = resultado.toString();
+            } catch (e) {
+                pantalla.textContent = 'Error';
+                expresion = '';
+            }
+        }
+    </script>
+</body>
+
+</html>
